@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172.01 111">
+<style>
+  .draw {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 2.0s ease-in-out forwards;
+  }
+  .dot {
+    opacity: 0;
+    animation: pulse 3.0s ease-in-out infinite;
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0; }
+    50%      { opacity: 1; }
+  }
+</style>
+    <path d="M23.68,33.22 L23.68,77.66" stroke="#1d1d1b" stroke-width="10" stroke-miterlimit="10" fill="none"/>
+    <path class="draw" d="M0,103.5 L54.89,103.5 L54.89,7.5 L0,7.5" stroke="#1d1d1b" stroke-width="15" stroke-miterlimit="10" fill="none" style="animation-delay: 1.2s"/>
+    <path class="draw" d="m166.85,69.2l-5.7,5.41c-10.2,9.68-27.02,2.41-26.97-11.65l.19-55.43-65.05-.03v95.99h45.45" stroke="#1d1d1b" stroke-width="15" stroke-miterlimit="10" fill="none" style="animation-delay: 1.6s"/>
+    <path class="dot" d="M91.54,50.45h9.98v9.98h-9.98z" stroke="#1d1d1b" stroke-width="5" stroke-miterlimit="10" fill="none"/>
+</svg>
