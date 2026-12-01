@@ -246,7 +246,7 @@ namespace LibraryIEL.UserElementsControl
                     //    SelectButtonKeyboardMode = false;
                     //    if (ButtonKeySelect != null)
                     //    {
-                    //        IELButtonKeyBase.ActivateHandler? Handler = ActivateRightClickKeyboardMode ? ButtonKeySelect.OnActivateMouseRight : ButtonKeySelect.OnActivateMouseLeft;
+                    //        IELButtonKeyBase.ActivateHandler? Handler = ActivateRightClickKeyboardMode ? ButtonKeySelect.AdditionalActivate : ButtonKeySelect.OnActivateMouseLeft;
                     //        Handler?.Invoke(ButtonKeySelect,
                     //            new(Mouse.PrimaryDevice, 0, ActivateRightClickKeyboardMode ? MouseButton.Right : MouseButton.Left), true);
                     //        ButtonKeySelect.UnfocusAnimation();
