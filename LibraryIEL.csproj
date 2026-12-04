@@ -3,39 +3,31 @@
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
+	<EnableWindowsTargeting>true</EnableWindowsTargeting>
 	<GenerateDocumentationFile>true</GenerateDocumentationFile>
     <ImplicitUsings>enable</ImplicitUsings>
     <Platforms>x64</Platforms>
     <Configurations>Debug;Release</Configurations>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	  
 	<PackageId>IEL</PackageId>
 	<Title>InterfaceELement</Title>
 	<Version>1.1.3</Version>
+	<Authors>Lisyaka46</Authors>
 	<Description>InterfaceELement - Библиотека переопределённых объектов интерфейса WPF</Description>
 	<PackageIcon>IEL.png</PackageIcon>
-	<PackageTags>WPF;Library</PackageTags>
-	<EnableWindowsTargeting>true</EnableWindowsTargeting>
-	<PackageReadmeFile>README.md</PackageReadmeFile>
-
-	<!-- Атрибуты автора и компании -->
-	<Authors>Lisyaka46</Authors>
-	<!--<Company>Lisyaka46</Company>-->
 	<Copyright>Copyright (c) 2026 Lisyaka46</Copyright>
-
-	<!-- Ссылка на репозиторий (чтобы GitHub связался с пакетом) -->
+	<PackageReadmeFile>README.md</PackageReadmeFile>
+	<PackageTags>WPF;Library</PackageTags>
 	<RepositoryUrl>https://github.com/Lisyaka46/IEL</RepositoryUrl>
 	<RepositoryType>git</RepositoryType>
+	  
   </PropertyGroup>
+	
   <ItemGroup>
 	<None Include="IEL.png" Pack="true" PackagePath="\" />
 	<None Include="README.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="IEL.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      <Pack>true</Pack>
-      <PackagePath>\</PackagePath>		        
-    </Resource>
+	<Resource Include="IEL.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>
