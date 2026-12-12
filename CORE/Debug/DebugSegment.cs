@@ -1,7 +1,5 @@
-﻿using System.Drawing.Printing;
-using System.Windows.Controls;
+﻿using System.Windows.Controls;
 using System.Windows.Documents;
-using System.Windows.Markup;
 
 namespace LibraryIEL.CORE.Debug
 {

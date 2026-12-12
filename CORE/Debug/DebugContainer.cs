@@ -1,10 +1,9 @@
 ﻿using System.Windows.Controls;
-using System.Windows.Documents;
 
 namespace LibraryIEL.CORE.Debug
 {
     /// <summary>
-    /// отображающий диагностические данные
+    /// Контейнер, отображающий диагностические данные
     /// </summary>
     public class DebugContainer
     {

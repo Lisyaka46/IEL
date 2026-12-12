@@ -499,12 +499,11 @@ namespace LibraryIEL.UserElementsControl
         /// </summary>
         private void MouseUpHandler(object sender, MouseButtonEventArgs e)
         {
-            if (!SourceBackground.UsedState)
-                SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default);
-            else
-            {
-                SourceBorderBrush.SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default, true);
-            }
+            SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default);
+            if (!IsFocused)
+                Focus();
+            SourceForeground.SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default, true);
+            SourceBorderBrush.SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default, true);
 
             if (RunElementText.Text.Length == 0) return;
             Point MousePoint = e.GetPosition(this);
