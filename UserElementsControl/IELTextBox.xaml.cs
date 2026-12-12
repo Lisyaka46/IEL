@@ -5,7 +5,6 @@ using LibraryIEL.CORE.Animation;
 using LibraryIEL.CORE.Classes;
 using LibraryIEL.UserElementsControl.Base;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -13,6 +12,8 @@ using System.Windows.Input;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Media;
+using LibraryIEL.CORE.Delegates;
+using LibraryIEL.CORE.Debug.Segments;
 
 namespace LibraryIEL.UserElementsControl
 {
@@ -55,11 +56,23 @@ namespace LibraryIEL.UserElementsControl
         /// <summary>
         /// Обработчик события изменения свойства <see cref="Text"/>
         /// </summary>
-        private static void TextHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static async void TextHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
         {
             if (Element is IELTextBox Source && e.NewValue is string SourceNewValue)
             {
+                TextChangedHandlerObject.Clear();
+                TextChangedHandlerObject.InputText = Source.RunElementText.Text;
+                TextChangedHandlerObject.OutputText = SourceNewValue;
+
                 Source.RunElementText.Text = SourceNewValue;
+
+                if (Source.TextChanged is null) return;
+                foreach (IELAsyncEventHandler<IELTextChangedEventArgs> SourceEvent in
+                    Source.TextChanged.GetInvocationList().Cast<IELAsyncEventHandler<IELTextChangedEventArgs>>())
+                {
+                    await SourceEvent(Source, TextChangedHandlerObject).WaitAsync(TimeSpan.FromMilliseconds(Source.AsyncTimeOut));
+                    if (TextChangedHandlerObject.Handled) break;
+                }
             }
         }
 
@@ -70,9 +83,26 @@ namespace LibraryIEL.UserElementsControl
         [Category(Category_Text)]
         public string Text
         {
-            get => (string)GetValue(TextProperty);
-            set => SetValue(TextProperty, value);
+            get => (string)RunElementText.GetValue(Run.TextProperty);
+            set => RunElementText.SetValue(Run.TextProperty, value);
         }
+
+        /// <summary>
+        /// Объект управляемый событием изменения текста
+        /// </summary>
+        private static IELTextChangedEventArgs TextChangedHandlerObject = new();
+
+        /// <summary>
+        /// Ограниченное асинхронное событие изменения текста
+        /// </summary>
+        /// <remarks>
+        /// На исполнение подаются асинхронные операции,на каждую операцию выделяется 
+        /// </remarks>
+        [Description(
+            "На исполнение подаются асинхронные операции.\n" +
+            $"На каждую операцию выделяется {nameof(IELObjectBase.AsyncTimeOut)} миллисекунд.")]
+        [Category(Category_Text)]
+        public event IELAsyncEventHandler<IELTextChangedEventArgs>? TextChanged;
         #endregion
 
         #region FontSize
@@ -196,30 +226,10 @@ namespace LibraryIEL.UserElementsControl
         };
         #endregion
 
-        #region DebugContainer
-#if DEBUG
-        /// <summary>
-        /// Контейнер диагностической информации
-        /// </summary>
-        public readonly DebugContainer Debug = new();
-
-        /// <summary>
-        /// Обновить отображаемую отладочную информацию
-        /// </summary>
-        private void DebugUpdateInfo()
-        {
-            Debug[nameof(CaretIndex)].Text = $"{nameof(CaretIndex)}: {CaretIndex}";
-            Debug[nameof(CaretSelectStart)].Text = $"{nameof(CaretSelectStart)}: {CaretSelectStart}";
-            Debug[nameof(CaretSelectCount)].Text = $"{nameof(CaretSelectCount)}: {CaretSelectCount}";
-            Debug[nameof(SelectActivate)].Text = $"{nameof(SelectActivate)}: {SelectActivate.ToString().ToUpper()}";
-        }
-#endif
-        #endregion
-
         /// <summary>
         /// Инициализировать объект интерфейса. Текстовый ввод
         /// </summary>
-        public IELTextBox()
+        public IELTextBox() : base()
         {
             InitializeComponent();
             FocusVisualStyle = null;
@@ -233,10 +243,11 @@ namespace LibraryIEL.UserElementsControl
 
 #if DEBUG
             Debug.Title = nameof(IELTextBox);
-            Debug.AddSegment(nameof(CaretIndex));
-            Debug.AddSegment(nameof(CaretSelectStart));
-            Debug.AddSegment(nameof(CaretSelectCount));
-            Debug.AddSegment(nameof(SelectActivate));
+            Debug.AddSegment(new SegmentString(nameof(Text)));
+            Debug.AddSegment(new SegmentString(nameof(CaretIndex)));
+            Debug.AddSegment(new SegmentString(nameof(CaretSelectStart)));
+            Debug.AddSegment(new SegmentString(nameof(CaretSelectCount)));
+            Debug.AddSegment(new SegmentBool(nameof(SelectActivate)));
 #endif
 
             CaretLine.Opacity = 0d;
@@ -246,47 +257,8 @@ namespace LibraryIEL.UserElementsControl
             LostFocus += LostFocusHandler;
             PreviewKeyDown += PreviewKeyDownHandler;
             KeyDown += KeyDownHandler;
-            MouseDown += (sender, e) =>
-            {
-                if (!SourceBackground.UsedState)
-                    SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Used);
-                else
-                {
-                    SourceBorderBrush.SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Used, true);
-                    if (SelectActivate)
-                    {
-                        OffAnimateSelect(false);
-                        OnAnimateCaret();
-                    }
-                }
-                e.Handled = true;
-            };
-            MouseUp += (sender, e) =>
-            {
-                if (!SourceBackground.UsedState)
-                    SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default);
-                else
-                {
-                    SourceBorderBrush.SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default, true);
-                }
-
-                if (RunElementText.Text.Length == 0) return;
-                Point MousePoint = e.GetPosition(this);
-                MousePoint.X -= TextBlockVisualText.Margin.Left;
-                TextPointer? SourcePointer = TextBlockVisualText.GetPositionFromPoint(MousePoint, true);
-                if (SourcePointer == null) CaretIndex = RunElementText.Text.Length - 1;
-                else
-                {
-                    // Индекс символа относительно начала Run
-                    CaretIndex = RunElementText.ContentStart.GetOffsetToPosition(SourcePointer) - 1;
-
-                }
-                Point PosCaret = GetCharacterRect(CaretIndex);
-                ThicknessAnimationCaret.To = new(Math.Min(PosCaret.X, GridMain.ActualWidth - 2),
-                    CaretLine.Margin.Top, CaretLine.Margin.Right, CaretLine.Margin.Bottom);
-                CaretLine.BeginAnimation(Line.MarginProperty, ThicknessAnimationCaret);
-                BackOffsetCaret = ThicknessAnimationCaret.To.Value.Left;
-            };
+            MouseDown += MouseDownHandler;
+            MouseUp += MouseUpHandler;
         }
 
         /// <summary>
@@ -313,6 +285,9 @@ namespace LibraryIEL.UserElementsControl
             SourceBackground.UsedState = true;
             Keyboard.Focus(this);
             OnAnimateCaret();
+#if DEBUG
+            DebugUpdateInfo();
+#endif
         }
 
         /// <summary>
@@ -326,6 +301,9 @@ namespace LibraryIEL.UserElementsControl
                 OffAnimateSelect(false);
             else 
                 OffAnimateCaret();
+#if DEBUG
+            DebugUpdateInfo();
+#endif
         }
         #endregion
 
@@ -496,8 +474,60 @@ namespace LibraryIEL.UserElementsControl
         }
         #endregion
 
+        #region Mouse
+        /// <summary>
+        /// Обработчик события опускания кнопки мыши на элементе
+        /// </summary>
+        private void MouseDownHandler(object sender, MouseButtonEventArgs e)
+        {
+            if (!SourceBackground.UsedState)
+                SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Used);
+            else
+            {
+                SourceBorderBrush.SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Used, true);
+                if (SelectActivate)
+                {
+                    OffAnimateSelect(false);
+                    OnAnimateCaret();
+                }
+            }
+            e.Handled = true;
+        }
+
+        /// <summary>
+        /// Обработчик события отпускания кнопки мыши с элемента
+        /// </summary>
+        private void MouseUpHandler(object sender, MouseButtonEventArgs e)
+        {
+            if (!SourceBackground.UsedState)
+                SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default);
+            else
+            {
+                SourceBorderBrush.SetActiveSpecrum(CORE.Themes.Palettes.SpectrumColor.Default, true);
+            }
+
+            if (RunElementText.Text.Length == 0) return;
+            Point MousePoint = e.GetPosition(this);
+            MousePoint.X -= TextBlockVisualText.Margin.Left;
+            TextPointer? SourcePointer = TextBlockVisualText.GetPositionFromPoint(MousePoint, true);
+            if (SourcePointer == null) CaretIndex = RunElementText.Text.Length - 1;
+            else
+            {
+                // Индекс символа относительно начала Run
+                CaretIndex = RunElementText.ContentStart.GetOffsetToPosition(SourcePointer) - 1;
+
+            }
+            Point PosCaret = GetCharacterRect(CaretIndex);
+            ThicknessAnimationCaret.To = new(Math.Min(PosCaret.X, GridMain.ActualWidth - 2),
+                CaretLine.Margin.Top, CaretLine.Margin.Right, CaretLine.Margin.Bottom);
+            CaretLine.BeginAnimation(Line.MarginProperty, ThicknessAnimationCaret);
+            BackOffsetCaret = ThicknessAnimationCaret.To.Value.Left;
+        }
         #endregion
 
+        #endregion
+
+        #region Management
         /// <summary>
         /// Обновить отображение позиции каретки по её текущему индексу
         /// </summary>
@@ -546,6 +576,7 @@ namespace LibraryIEL.UserElementsControl
 #endif
         }
 
+        #region Select
         /// <summary>
         /// Обновить позицию выделения по клавише
         /// </summary>
@@ -638,6 +669,39 @@ namespace LibraryIEL.UserElementsControl
             OffAnimateSelect(CaretSelectCount < 0);
             OnAnimateCaret();
         }
+        #endregion
+
+#if DEBUG
+        /// <summary>
+        /// Обновить отображаемую отладочную информацию
+        /// </summary>
+        internal override void DebugUpdateInfo()
+        {
+            base.DebugUpdateInfo();
+            Debug[nameof(Text)].UpdateSegment(Text);
+            Debug[nameof(CaretIndex)].UpdateSegment(CaretIndex);
+            Debug[nameof(CaretSelectStart)].UpdateSegment(CaretSelectStart);
+            Debug[nameof(CaretSelectCount)].UpdateSegment(CaretSelectCount);
+            Debug[nameof(SelectActivate)].UpdateSegment(SelectActivate);
+        }
+#endif
+
+        /// <summary>
+        /// Очистить ресурсы объекта и закончить использование над ним
+        /// </summary>
+        public override void Dispose()
+        {
+            GotFocus -= GotFocusHandler;
+            LostFocus -= LostFocusHandler;
+            PreviewKeyDown -= PreviewKeyDownHandler;
+            KeyDown -= KeyDownHandler;
+            MouseDown -= MouseDownHandler;
+            MouseUp -= MouseUpHandler;
+            GC.SuppressFinalize(this);
+            base.Dispose();
+        }
+
+        #endregion
 
         #region Animate
 

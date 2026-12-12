@@ -1,4 +1,5 @@
-﻿using LibraryIEL.CORE.Animation;
+﻿using LibraryIEL.CORE.Debug;
+using LibraryIEL.CORE.Debug.Segments;
 using LibraryIEL.CORE.Themes.Data;
 using LibraryIEL.CORE.Themes.Palettes;
 using System.ComponentModel;
@@ -11,7 +12,7 @@ namespace LibraryIEL.UserElementsControl.Base
     /// <b>БАЗОВЫЙ КЛАСС</b><br/>
     /// UI-объект IEL
     /// </summary>
-    public class IELObjectBase : ContentControl
+    public class IELObjectBase : ContentControl, IDisposable
     {
         #region Static Data
         internal const string Category_Text = "Текст";
@@ -175,7 +176,62 @@ namespace LibraryIEL.UserElementsControl.Base
         }
         #endregion
 
+        #region AsyncTimeOut
+        /// <summary>
+        /// Данные свойства <see cref="AsyncTimeOut"/>
+        /// </summary>
+        public static readonly DependencyProperty AsyncTimeOutProperty =
+            DependencyProperty.Register(nameof(AsyncTimeOut), typeof(double), typeof(IELTextBox),
+                new(3000d));
+
+        /// <summary>
+        /// Выделенное время в миллисекундах выполнения событийных операций
+        /// </summary>
+        /// <remarks>
+        /// <i>По умолчанию: 3000ms (3s)</i>
+        /// </remarks>
+        [Description(
+            "Время в миллисекундах, которое выделяется на исполнение всех событийных операций\n" +
+            "По умолчанию: 3000ms (3s)")]
+        [Category(Category_Management)]
+        public double AsyncTimeOut
+        {
+            get => (double)GetValue(AsyncTimeOutProperty);
+            set => SetValue(AsyncTimeOutProperty, value);
+        }
         #endregion
+
+        #endregion
+
+        #region DebugContainer
+#if DEBUG
+        /// <summary>
+        /// Контейнер диагностической информации
+        /// </summary>
+        public readonly DebugContainer Debug = new();
+
+        /// <summary>
+        /// Обновить отображаемую отладочную информацию
+        /// </summary>
+        internal virtual void DebugUpdateInfo()
+        {
+            Debug[nameof(IsEnabledSettingQ)].UpdateSegment(IsEnabledSettingQ);
+            Debug[nameof(IsAnimatedSettingQ)].UpdateSegment(IsAnimatedSettingQ);
+        }
+#endif
+        #endregion
+
+        /// <summary>
+        /// Инициализировать базовый элемент
+        /// </summary>
+        protected IELObjectBase()
+        {
+#if DEBUG
+            Debug.Title = nameof(IELObjectBase);
+            Debug.AddSegment(new SegmentBool(nameof(IsEnabledSettingQ)));
+            Debug.AddSegment(new SegmentBool(nameof(IsAnimatedSettingQ)));
+#endif
+        }
 
         /// <summary>
         /// Активировать визуализацию спектра для всех Q сегментов
@@ -187,6 +243,14 @@ namespace LibraryIEL.UserElementsControl.Base
             SourceBackground.SetActiveSpecrum(Spectrum, IsAnimatedSettingQ);
             SourceBorderBrush.SetActiveSpecrum(Spectrum, IsAnimatedSettingQ);
             SourceForeground.SetActiveSpecrum(Spectrum, IsAnimatedSettingQ);
+        }
+
+        /// <summary>
+        /// Очистить ресурсы объекта и закончить использование над ним
+        /// </summary>
+        public virtual void Dispose()
+        {
+            GC.SuppressFinalize(this);
         }
     }
 }
