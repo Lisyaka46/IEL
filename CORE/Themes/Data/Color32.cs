@@ -1,6 +1,6 @@
-﻿using LibraryIEL.CORE.Themes.Palettes;
+﻿using Avalonia.Media;
+using LibraryIEL.CORE.Themes.Palettes;
 using System.ComponentModel;
-using WnColor = System.Windows.Media.Color;
 
 namespace LibraryIEL.CORE.Themes.Data
 {
@@ -71,15 +71,15 @@ namespace LibraryIEL.CORE.Themes.Data
         /// Преобразование в структуру цвета
         /// </summary>
         /// <param name="color">Оригинальный цвет другого типа</param>
-        public static implicit operator Color32(WnColor color)
+        public static implicit operator Color32(Color color)
             => new(color.A, color.R, color.G, color.B);
 
         /// <summary>
         /// Преобразование в структуру цвета
         /// </summary>
         /// <param name="color">Оригинальный цвет другого типа</param>
-        public static implicit operator WnColor(Color32 color)
-            => WnColor.FromArgb(color.Alpha, color.Red, color.Green, color.Blue);
+        public static implicit operator Color(Color32 color)
+            => Color.FromArgb(color.Alpha, color.Red, color.Green, color.Blue);
 
         /// <summary>
         /// Преобразование в массив байтовых данных

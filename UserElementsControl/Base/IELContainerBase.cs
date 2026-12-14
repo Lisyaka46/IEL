@@ -1,4 +1,5 @@
-﻿using LibraryIEL.CORE.Themes.Palettes;
+﻿using Avalonia.Controls;
+using LibraryIEL.CORE.Themes.Palettes;
 using LibraryIEL.Interfaces;
 using System.ComponentModel;
 
@@ -201,13 +202,10 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Обработчик события изменения свойства <see cref="IsEnabled"/>
         /// </summary>
-        private static void IsEnabledHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
-            {
-                if (Element is IELContainerBase Source && e.NewValue is bool SourceNewValue)
-                {
-                    Source.Base_BorderContainer.IsEnabled = SourceNewValue;
-                }
-            }
+        private static void IsEnabledHandler(IELContainerBase Element, bool NewValue)
+        {
+            Element.Base_BorderContainer.IsEnabled = NewValue;
+        }
 
         /// <summary>
         /// Состояние активности элемента
@@ -215,7 +213,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Description("Состояние активности элемента.\n" +
             $"Управляется Q-логикой ({nameof(Palette)})")]
         [Category(Category_Main)]
-        public new bool IsEnabled
+        public bool IsEnabled
         {
             get => (bool)GetValue(IsEnabledProperty);
             set => SetValue(IsEnabledProperty, value);

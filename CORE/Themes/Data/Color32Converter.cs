@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Avalonia.Media;
 using System.ComponentModel;
 using System.Globalization;
-using System.Text;
-using System.Windows.Media;
 
 namespace LibraryIEL.CORE.Themes.Data
 {
@@ -24,7 +21,7 @@ namespace LibraryIEL.CORE.Themes.Data
         public override object? ConvertFrom(ITypeDescriptorContext? Context, CultureInfo? Culture, object Value)
         {
             if (Value is string Str)
-                return (Color32)(Color)ColorConverter.ConvertFromString(Str);
+                return Color.Parse(Str);
             return base.ConvertFrom(Context, Culture, Value);
         }
     }

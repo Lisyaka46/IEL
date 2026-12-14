@@ -1,6 +1,5 @@
-﻿using LibraryIEL.CORE.Themes.Data;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
+﻿using Avalonia.Media;
+using LibraryIEL.CORE.Themes.Data;
 
 namespace LibraryIEL.CORE.Themes.Palettes
 {

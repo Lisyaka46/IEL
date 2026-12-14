@@ -69,7 +69,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Description("Объект цветовой настройки отображения фона объекта для Q-логики.\n" +
             "Реализует 4 спектра цветов, которые отвечают за наведение, нажатие и другие цветовые анимации.")]
         [Category(Category_Qdata)]
-        public virtual new QData Background
+        public virtual QData Background
         {
             get => SourceBackground.GetData();
             set => SourceBackground.ChangeData(value, IsAnimatedSettingQ);
@@ -88,7 +88,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Description("Объект цветовой настройки отображения границ объекта для Q-логики.\n" +
             "Реализует 4 спектра цветов, которые отвечают за наведение, нажатие и другие цветовые анимации.")]
         [Category(Category_Qdata)]
-        public virtual new QData BorderBrush
+        public virtual QData BorderBrush
         {
             get => SourceBorderBrush.GetData();
             set => SourceBorderBrush.ChangeData(value, IsAnimatedSettingQ);
@@ -108,10 +108,42 @@ namespace LibraryIEL.UserElementsControl.Base
         [Description("Объект цветовой настройки отображения текста для Q-логики.\n" +
             "Реализует 4 спектра цветов, которые отвечают за наведение, нажатие и другие цветовые анимации.")]
         [Category(Category_Qdata)]
-        public virtual new QData Foreground
+        public virtual QData Foreground
         {
             get => SourceForeground.GetData();
             set => SourceForeground.ChangeData(value, IsAnimatedSettingQ);
+        }
+        #endregion
+
+        #region IsEnabled
+        /// <summary>
+        /// Данные свойства <see cref="IsEnabled"/>
+        /// </summary>
+        public static readonly StyledProperty<bool> IsEnabledProperty =
+            AvaloniaProperty.Register<IELObjectBase, bool>(nameof(AsyncTimeOut), defaultValue: true);
+
+        /// <summary>
+        /// Обработчик события изменения свойства <see cref="IsEnabled"/>
+        /// </summary>
+        private static void IsEnabledHandler(IELObjectBase Element, bool NewValue)
+        {
+            Element.SourceBackground.SetActiveSpecrum()
+        }
+
+        /// <summary>
+        /// Выделенное время в миллисекундах выполнения событийных операций
+        /// </summary>
+        /// <remarks>
+        /// <i>По умолчанию: 3000ms (3s)</i>
+        /// </remarks>
+        [Description(
+            "Время в миллисекундах, которое выделяется на исполнение всех событийных операций\n" +
+            "По умолчанию: 3000ms (3s)")]
+        [Category(Category_Management)]
+        public bool IsEnabled
+        {
+            get => GetValue(IsEnabledProperty);
+            set => SetValue(IsEnabledProperty, value);
         }
         #endregion
 
@@ -119,13 +151,16 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="IsEnabledSettingQ"/>
         /// </summary>
-        public static readonly DependencyProperty IsEnabledSettingQProperty =
-            DependencyProperty.Register(nameof(IsEnabledSettingQ), typeof(bool), typeof(IELObjectBase),
-                new(true,
-                    (sender, e) =>
-                    {
-                        ((IELObjectBase)sender).SetActiveSpecrum(SpectrumColor.Default);
-                    }));
+        public static readonly StyledProperty<bool> IsEnabledSettingQProperty =
+            AvaloniaProperty.Register<IELObjectBase, bool>(nameof(IsEnabledSettingQ), defaultValue: true);
+
+        /// <summary>
+        /// Обработчик события изменения свойства <see cref="IsEnabledSettingQProperty"/>
+        /// </summary>
+        private static void PaletteHandler(IELObjectBase Element, bool NewValue)
+        {
+            Element.SetActiveSpecrum(SpectrumColor.Default);
+        }
 
         /// <summary>
         /// Состояние использования настроек Q
@@ -136,7 +171,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Qdata)]
         public bool IsEnabledSettingQ
         {
-            get => (bool)GetValue(IsEnabledSettingQProperty);
+            get => GetValue(IsEnabledSettingQProperty);
             set => SetValue(IsEnabledSettingQProperty, value);
         }
         #endregion
@@ -145,9 +180,8 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="IsAnimatedSettingQ"/>
         /// </summary>
-        public static readonly DependencyProperty IsAnimatedSettingQProperty =
-            DependencyProperty.Register(nameof(IsAnimatedSettingQ), typeof(bool), typeof(IELObjectBase),
-                new(true));
+        public static readonly StyledProperty<bool> IsAnimatedSettingQProperty =
+            AvaloniaProperty.Register<IELObjectBase, bool>(nameof(IsAnimatedSettingQ), defaultValue: true);
 
         /// <summary>
         /// Состояние анимирования настройки Q-логики
@@ -161,7 +195,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Qdata)]
         public bool IsAnimatedSettingQ
         {
-            get => (bool)GetValue(IsAnimatedSettingQProperty) && IsEnabledSettingQ;
+            get => IsEnabledSettingQ && GetValue(IsAnimatedSettingQProperty);
             set
             {
                 SourceBackground.SetActiveSpecrum(SpectrumColor.Default, true);
@@ -176,9 +210,8 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="AsyncTimeOut"/>
         /// </summary>
-        public static readonly DependencyProperty AsyncTimeOutProperty =
-            DependencyProperty.Register(nameof(AsyncTimeOut), typeof(double), typeof(IELTextBox),
-                new(3000d));
+        public static readonly StyledProperty<double> AsyncTimeOutProperty =
+            AvaloniaProperty.Register<IELObjectBase, double>(nameof(AsyncTimeOut), defaultValue: 3000d);
 
         /// <summary>
         /// Выделенное время в миллисекундах выполнения событийных операций
@@ -192,7 +225,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Management)]
         public double AsyncTimeOut
         {
-            get => (double)GetValue(AsyncTimeOutProperty);
+            get => GetValue(AsyncTimeOutProperty);
             set => SetValue(AsyncTimeOutProperty, value);
         }
         #endregion
