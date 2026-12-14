@@ -1,14 +1,14 @@
-﻿using LibraryIEL.CORE.Animation;
+﻿using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Documents;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
+using LibraryIEL.CORE.Animation;
 using LibraryIEL.CORE.Enums;
 using LibraryIEL.CORE.Themes.Palettes;
 using System.ComponentModel;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Shapes;
-using System.Windows.Threading;
 
 namespace LibraryIEL.UserElementsControl.Base
 {
@@ -151,62 +151,6 @@ namespace LibraryIEL.UserElementsControl.Base
             $"- С помощью клавиатуры {nameof(IsEnabledActivateKeyboard)}\n" +
             $"- С помощью мыши {nameof(IsEnabledActivateMouse)}")]
         public event MouseButtonEventHandler? AdditionalActivate;
-
-        #region ObsoleteEvents
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? MouseDown;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? MouseUp;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? MouseLeftButtonDown;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? MouseLeftButtonUp;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? MouseRightButtonDown;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? MouseRightButtonUp;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? MouseDoubleClick;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? PreviewMouseDown;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? PreviewMouseUp;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? PreviewMouseLeftButtonDown;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? PreviewMouseLeftButtonUp;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? PreviewMouseRightButtonDown;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? PreviewMouseRightButtonUp;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event MouseButtonEventHandler? PreviewMouseDoubleClick;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event KeyEventHandler? KeyDown;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event KeyEventHandler? KeyUp;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event KeyEventHandler? PreviewKeyDown;
-
-        [Obsolete(DescriptionCommentObsoleteEvent, true)]
-        private new event KeyEventHandler? PreviewKeyUp;
-        #endregion
         #endregion
 
         #region Properties
@@ -215,9 +159,8 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="IsEnabledActivateMouse"/>
         /// </summary>
-        public static readonly DependencyProperty IsEnabledActivateMouseProperty =
-            DependencyProperty.Register(nameof(IsEnabledActivateMouse), typeof(bool), typeof(IELButtonBase),
-                new(true));
+        public static readonly StyledProperty<bool> IsEnabledActivateMouseProperty =
+            AvaloniaProperty.Register<IELButtonBase, bool>(nameof(IsEnabledActivateMouse), defaultValue: true);
 
         /// <summary>
         /// Состояние отвечающее за возможность активации кнопки с помощью мыши
@@ -226,7 +169,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Management)]
         public bool IsEnabledActivateMouse
         {
-            get => (bool)GetValue(IsEnabledActivateMouseProperty);
+            get => GetValue(IsEnabledActivateMouseProperty);
             set => SetValue(IsEnabledActivateMouseProperty, value);
         }
         #endregion
@@ -235,9 +178,8 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="IsEnabledActivateKeyboard"/>
         /// </summary>
-        public static readonly DependencyProperty IsEnabledActivateKeyboardProperty =
-            DependencyProperty.Register(nameof(IsEnabledActivateKeyboard), typeof(bool), typeof(IELButtonBase),
-                new(false));
+        public static readonly StyledProperty<bool> IsEnabledActivateKeyboardProperty =
+            AvaloniaProperty.Register<IELButtonBase, bool>(nameof(IsEnabledActivateKeyboard), defaultValue: false);
 
         /// <summary>
         /// Состояние отвечающее за возможность активации кнопки с помощью клавиатуры
@@ -247,7 +189,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Management)]
         public bool IsEnabledActivateKeyboard
         {
-            get => (bool)GetValue(IsEnabledActivateKeyboardProperty);
+            get => GetValue(IsEnabledActivateKeyboardProperty);
             set => SetValue(IsEnabledActivateKeyboardProperty, value);
         }
         #endregion
@@ -256,9 +198,8 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="IsMultiActivateKeyboard"/>
         /// </summary>
-        public static readonly DependencyProperty IsMultiActivateKeyboardProperty =
-            DependencyProperty.Register(nameof(IsMultiActivateKeyboard), typeof(bool), typeof(IELButtonBase),
-                new(false));
+        public static readonly StyledProperty<bool> IsMultiActivateKeyboardProperty =
+            AvaloniaProperty.Register<IELButtonBase, bool>(nameof(IsMultiActivateKeyboard), defaultValue: false);
 
         /// <summary>
         /// Состояние отвечающее за возможность множественной активации кнопки с помощью клавиатуры
@@ -268,7 +209,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Management)]
         public bool IsMultiActivateKeyboard
         {
-            get => (bool)GetValue(IsMultiActivateKeyboardProperty);
+            get => GetValue(IsMultiActivateKeyboardProperty);
             set => SetValue(IsMultiActivateKeyboardProperty, value);
         }
         #endregion
@@ -308,19 +249,15 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="MultiActivateKeyboardInterval"/>
         /// </summary>
-        public static readonly DependencyProperty MultiActivateKeyboardIntervalProperty =
-            DependencyProperty.Register(nameof(MultiActivateKeyboardInterval), typeof(TimeSpan), typeof(IELButtonBase),
-                new(TimeSpan.FromMilliseconds(100d), MultiActivateKeyboardIntervalHandler));
+        public static readonly StyledProperty<TimeSpan> MultiActivateKeyboardIntervalProperty =
+            AvaloniaProperty.Register<IELButtonBase, TimeSpan>(nameof(MultiActivateKeyboardInterval), defaultValue: TimeSpan.FromMilliseconds(100d));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="MultiActivateKeyboardInterval"/>
         /// </summary>
-        private static void MultiActivateKeyboardIntervalHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void MultiActivateKeyboardIntervalHandler(IELButtonBase Element, TimeSpan NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is TimeSpan SourceNewValue)
-            {
-                Source.SourceTimerMultiActivate.Interval = SourceNewValue;
-            }
+            Element.SourceTimerMultiActivate.Interval = NewValue;
         }
 
         /// <summary>
@@ -332,44 +269,22 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Management)]
         public TimeSpan MultiActivateKeyboardInterval
         {
-            get => (TimeSpan)GetValue(MultiActivateKeyboardIntervalProperty);
+            get => GetValue(MultiActivateKeyboardIntervalProperty);
             set => SetValue(MultiActivateKeyboardIntervalProperty, value);
         }
         #endregion
-
-        //#region IsActivateKeyBasicEvent
-        ///// <summary>
-        ///// Данные свойства <see cref="IsActivateKeyBasicEvent"/>
-        ///// </summary>
-        //public static readonly DependencyProperty IsActivateKeyBasicEventProperty =
-        //    DependencyProperty.Register(nameof(IsActivateKeyBasicEvent), typeof(bool), typeof(IELButtonBase),
-        //        new(true));
-
-        ///// <summary>
-        ///// Состояние отвечающее за тип активируемого события исполнения активации кнопки с помощью клавиатуры
-        ///// </summary>
-        //[Description("Состояние активации события исполнения активации кнопки с помощью клавиатуры.\n" +
-        //    $"Если TRUE, то будет активирован {nameof(BasicActivate)}, иначе {nameof(AdditionalActivate)}.\n" +
-        //    DescriptionCommentActivateElementFocusKeyboard)]
-        //public bool IsActivateKeyBasicEvent
-        //{
-        //    get => (bool)GetValue(IsActivateKeyBasicEventProperty);
-        //    set => SetValue(IsActivateKeyBasicEventProperty, value);
-        //}
-        //#endregion
 
         #region IsVisibleActivateKey
         /// <summary>
         /// Данные свойства <see cref="IsVisibleActivateKey"/>
         /// </summary>
-        public static readonly DependencyProperty IsVisibleActivateKeyProperty =
-            DependencyProperty.Register(nameof(IsVisibleActivateKey), typeof(bool), typeof(IELButtonBase),
-                new(false, IsVisibleActivateKeyHandler));
+        public static readonly StyledProperty<bool> IsVisibleActivateKeyProperty =
+            AvaloniaProperty.Register<IELButtonBase, bool>(nameof(IsVisibleActivateKey), defaultValue: false);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="IsVisibleActivateKey"/>
         /// </summary>
-        private static void IsVisibleActivateKeyHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void IsVisibleActivateKeyHandler(IELButtonBase Element, bool NewValue)
         {
             if (Element is IELButtonBase Source && e.NewValue is bool SourceNewValue)
             {
@@ -387,7 +302,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Main)]
         public bool IsVisibleActivateKey
         {
-            get => (bool)GetValue(IsVisibleActivateKeyProperty);
+            get => GetValue(IsVisibleActivateKeyProperty);
             set => SetValue(IsVisibleActivateKeyProperty, value);
         }
         #endregion
@@ -396,19 +311,15 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="ActivateKeyFontSize"/>
         /// </summary>
-        public static readonly DependencyProperty ActivateKeyFontSizeProperty =
-            DependencyProperty.Register(nameof(ActivateKeyFontSize), typeof(double), typeof(IELButtonBase),
-                new(8d, ActivateKeyFontSizeHandler));
+        public static readonly StyledProperty<double> ActivateKeyFontSizeProperty =
+            AvaloniaProperty.Register<IELButtonBase, double>(nameof(ActivateKeyFontSize), defaultValue: 8d);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="ActivateKeyFontSize"/>
         /// </summary>
-        private static void ActivateKeyFontSizeHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void ActivateKeyFontSizeHandler(IELButtonBase Element, double NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is double SourceNewValue)
-            {
-                Source.Base_TextBlockKeyVisible.FontSize = SourceNewValue;
-            }
+            Element.Base_TextBlockKeyVisible.FontSize = NewValue;
         }
 
         /// <summary>
@@ -418,7 +329,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Text)]
         public double ActivateKeyFontSize
         {
-            get => (double)GetValue(ActivateKeyFontSizeProperty);
+            get => GetValue(ActivateKeyFontSizeProperty);
             set => SetValue(ActivateKeyFontSizeProperty, value);
         }
         #endregion
@@ -427,19 +338,15 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="ActivateKey"/>
         /// </summary>
-        public static readonly DependencyProperty ActivateKeyProperty =
-            DependencyProperty.Register(nameof(ActivateKey), typeof(Key), typeof(IELButtonBase),
-                new(Key.None, ActivateKeyHandler));
+        public static readonly StyledProperty<Key> ActivateKeyProperty =
+            AvaloniaProperty.Register<IELButtonBase, Key>(nameof(ActivateKey), defaultValue: Key.None);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="ActivateKey"/>
         /// </summary>
-        private static void ActivateKeyHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void ActivateKeyHandler(IELButtonBase Element, Key NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is Key SourceNewValue)
-            {
-                Source.Base_RunTextKey.Text = SourceNewValue.ToString();
-            }
+            Element.Base_RunTextKey.Text = NewValue.ToString();
         }
 
         /// <summary>
@@ -450,7 +357,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Management)]
         public Key ActivateKey
         {
-            get => (Key)GetValue(ActivateKeyProperty);
+            get => GetValue(ActivateKeyProperty);
             set => SetValue(ActivateKeyProperty, value);
         }
         #endregion
@@ -459,19 +366,15 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="Content"/>
         /// </summary>
-        public static readonly new DependencyProperty ContentProperty =
-            DependencyProperty.Register(nameof(Content), typeof(UIElement), typeof(IELButtonBase),
-                new(ContentHandler));
+        public static readonly new StyledProperty<object?> ContentProperty =
+            AvaloniaProperty.Register<IELButtonBase, object?>(nameof(Content), null);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="Content"/>
         /// </summary>
-        private static void ContentHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void ContentHandler(IELButtonBase Element, object? NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is UIElement SourceNewValue)
-            {
-                Source.Base_ButtonContentContainer.Content = SourceNewValue;
-            }
+            Element.Base_ButtonContentContainer.Content = NewValue;
         }
 
         /// <summary>
@@ -479,9 +382,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// </summary>
         [Description("Контент элемента кнопки")]
         [Category(Category_Main)]
-        public new UIElement Content
+        public new object? Content
         {
-            get => (UIElement)GetValue(ContentProperty);
+            get => GetValue(ContentProperty);
             set => SetValue(ContentProperty, value);
         }
         #endregion
@@ -490,19 +393,15 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="PaddingButtonContent"/>
         /// </summary>
-        public static readonly DependencyProperty PaddingButtonContentProperty =
-            DependencyProperty.Register(nameof(PaddingButtonContent), typeof(Thickness), typeof(IELButtonBase),
-                new(new Thickness(5d), PaddingButtonContentHandler));
+        public static readonly StyledProperty<Thickness> PaddingButtonContentProperty =
+            AvaloniaProperty.Register<IELButtonBase, Thickness>(nameof(PaddingButtonContent), defaultValue: new Thickness(5d));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="PaddingButtonContent"/>
         /// </summary>
-        private static void PaddingButtonContentHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void PaddingButtonContentHandler(IELButtonBase Element, Thickness NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is Thickness SourceNewValue)
-            {
-                Source.Base_ButtonContentContainer.Margin = SourceNewValue;
-            }
+            Element.Base_ButtonContentContainer.Margin = NewValue;
         }
 
         /// <summary>
@@ -512,7 +411,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public Thickness PaddingButtonContent
         {
-            get => (Thickness)GetValue(PaddingButtonContentProperty);
+            get => GetValue(PaddingButtonContentProperty);
             set => SetValue(PaddingButtonContentProperty, value);
         }
         #endregion
@@ -521,20 +420,16 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuidesCornerRadius"/>
         /// </summary>
-        public static readonly DependencyProperty GuidesCornerRadiusProperty =
-            DependencyProperty.Register(nameof(GuidesCornerRadius), typeof(CornerRadius), typeof(IELButtonBase),
-                new(new CornerRadius(0d), GuidesCornerRadiusHandler));
+        public static readonly StyledProperty<CornerRadius> GuidesCornerRadiusProperty =
+            AvaloniaProperty.Register<IELButtonBase, CornerRadius>(nameof(GuidesCornerRadius), defaultValue: new CornerRadius(0d));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuidesCornerRadius"/>
         /// </summary>
-        private static void GuidesCornerRadiusHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuidesCornerRadiusHandler(IELButtonBase Element, CornerRadius NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is CornerRadius SourceNewValue)
-            {
-                Source.Base_LeftGuideContainer.CornerRadius = SourceNewValue;
-                Source.Base_RightGuideContainer.CornerRadius = SourceNewValue;
-            }
+            Element.Base_LeftGuideContainer.CornerRadius = NewValue;
+            Element.Base_RightGuideContainer.CornerRadius = NewValue;
         }
 
         /// <summary>
@@ -544,7 +439,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public CornerRadius GuidesCornerRadius
         {
-            get => (CornerRadius)GetValue(GuidesCornerRadiusProperty);
+            get => GetValue(GuidesCornerRadiusProperty);
             set => SetValue(GuidesCornerRadiusProperty, value);
         }
         #endregion
@@ -553,20 +448,16 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuidesBorderThickness"/>
         /// </summary>
-        public static readonly DependencyProperty GuidesBorderThicknessProperty =
-            DependencyProperty.Register(nameof(GuidesBorderThickness), typeof(Thickness), typeof(IELButtonBase),
-                new(new Thickness(2d), GuidesBorderThicknessHandler));
+        public static readonly StyledProperty<Thickness> GuidesBorderThicknessProperty =
+            AvaloniaProperty.Register<IELButtonBase, Thickness>(nameof(GuidesBorderThickness), defaultValue: new Thickness(2));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuidesBorderThickness"/>
         /// </summary>
-        private static void GuidesBorderThicknessHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuidesBorderThicknessHandler(IELButtonBase Element, Thickness NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is Thickness SourceNewValue)
-            {
-                Source.Base_LeftGuideContainer.BorderThickness = SourceNewValue;
-                Source.Base_RightGuideContainer.BorderThickness = SourceNewValue;
-            }
+            Element.Base_LeftGuideContainer.BorderThickness = NewValue;
+            Element.Base_RightGuideContainer.BorderThickness = NewValue;
         }
 
         /// <summary>
@@ -576,7 +467,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public Thickness GuidesBorderThickness
         {
-            get => (Thickness)GetValue(GuidesBorderThicknessProperty);
+            get => GetValue(GuidesBorderThicknessProperty);
             set => SetValue(GuidesBorderThicknessProperty, value);
         }
         #endregion
@@ -585,21 +476,17 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuidesMargin"/>
         /// </summary>
-        public static readonly DependencyProperty GuidesMarginProperty =
-            DependencyProperty.Register(nameof(GuidesMargin), typeof(Thickness), typeof(IELButtonBase),
-                new(new Thickness(2d), GuidesMarginHandler));
+        public static readonly StyledProperty<Thickness> GuidesMarginProperty =
+            AvaloniaProperty.Register<IELButtonBase, Thickness>(nameof(GuidesMargin), defaultValue: new Thickness(2));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuidesMargin"/>
         /// </summary>
-        private static void GuidesMarginHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuidesMarginHandler(IELButtonBase Element, Thickness NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is Thickness SourceNewValue)
-            {
-                Source.Base_LeftGuideContainer.Margin = SourceNewValue;
-                Source.Base_RightGuideContainer.Margin =
-                    new Thickness(SourceNewValue.Right, SourceNewValue.Top, SourceNewValue.Left, SourceNewValue.Bottom);
-            }
+            Element.Base_LeftGuideContainer.Margin = NewValue;
+            Element.Base_RightGuideContainer.Margin =
+                new Thickness(NewValue.Right, NewValue.Top, NewValue.Left, NewValue.Bottom);
         }
 
         /// <summary>
@@ -611,7 +498,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public Thickness GuidesMargin
         {
-            get => (Thickness)GetValue(GuidesMarginProperty);
+            get => GetValue(GuidesMarginProperty);
             set => SetValue(GuidesMarginProperty, value);
         }
         #endregion
@@ -620,21 +507,17 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuidesPadding"/>
         /// </summary>
-        public static readonly DependencyProperty GuidesPaddingProperty =
-            DependencyProperty.Register(nameof(GuidesPadding), typeof(Thickness), typeof(IELButtonBase),
-                new(new Thickness(2d), GuidesPaddingHandler));
+        public static readonly StyledProperty<Thickness> GuidesPaddingProperty =
+            AvaloniaProperty.Register<IELButtonBase, Thickness>(nameof(GuidesPadding), defaultValue: new Thickness(2));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuidesPadding"/>
         /// </summary>
-        private static void GuidesPaddingHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuidesPaddingHandler(IELButtonBase Element, Thickness NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is Thickness SourceNewValue)
-            {
-                Source.Base_LeftGuideContainer.Padding = SourceNewValue;
-                Source.Base_RightGuideContainer.Padding =
-                    new Thickness(SourceNewValue.Right, SourceNewValue.Top, SourceNewValue.Left, SourceNewValue.Bottom);
-            }
+            Element.Base_LeftGuideContainer.Padding = NewValue;
+            Element.Base_RightGuideContainer.Padding =
+                new Thickness(NewValue.Right, NewValue.Top, NewValue.Left, NewValue.Bottom);
         }
 
         /// <summary>
@@ -646,7 +529,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public Thickness GuidesPadding
         {
-            get => (Thickness)GetValue(GuidesPaddingProperty);
+            get => GetValue(GuidesPaddingProperty);
             set => SetValue(GuidesPaddingProperty, value);
         }
         #endregion
@@ -655,23 +538,19 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuidesStrokeThickness"/>
         /// </summary>
-        public static readonly DependencyProperty GuidesStrokeThicknessProperty =
-            DependencyProperty.Register(nameof(GuidesStrokeThickness), typeof(double), typeof(IELButtonBase),
-                new(2d, GuidesStrokeThicknessHandler));
+        public static readonly StyledProperty<double> GuidesStrokeThicknessProperty =
+            AvaloniaProperty.Register<IELButtonBase, double>(nameof(GuidesStrokeThickness), defaultValue: 2d);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuidesStrokeThickness"/>
         /// </summary>
-        private static void GuidesStrokeThicknessHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuidesStrokeThicknessHandler(IELButtonBase Element, double NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is double SourceNewValue)
-            {
-                Source.Base_LeftGuideLine.StrokeThickness = SourceNewValue;
-                Source.Base_LeftGuidePolyLine.StrokeThickness = SourceNewValue;
+            Element.Base_LeftGuideLine.StrokeThickness = NewValue;
+            Element.Base_LeftGuidePolyLine.StrokeThickness = NewValue;
 
-                Source.Base_RightGuideLine.StrokeThickness = SourceNewValue;
-                Source.Base_RightGuidePolyLine.StrokeThickness = SourceNewValue;
-            }
+            Element.Base_RightGuideLine.StrokeThickness = NewValue;
+            Element.Base_RightGuidePolyLine.StrokeThickness = NewValue;
         }
 
         /// <summary>
@@ -681,7 +560,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public double GuidesStrokeThickness
         {
-            get => (double)GetValue(GuidesStrokeThicknessProperty);
+            get => GetValue(GuidesStrokeThicknessProperty);
             set => SetValue(GuidesStrokeThicknessProperty, value);
         }
         #endregion
@@ -690,20 +569,16 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuidesOffsetMainLine"/>
         /// </summary>
-        public static readonly DependencyProperty GuidesOffsetMainLineProperty =
-            DependencyProperty.Register(nameof(GuidesOffsetMainLine), typeof(double), typeof(IELButtonBase),
-                new(3d, GuidesOffsetMainLineHandler));
+        public static readonly StyledProperty<double> GuidesOffsetMainLineProperty =
+            AvaloniaProperty.Register<IELButtonBase, double>(nameof(GuidesOffsetMainLine), defaultValue: 3d);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuidesOffsetMainLine"/>
         /// </summary>
-        private static void GuidesOffsetMainLineHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuidesOffsetMainLineHandler(IELButtonBase Element, double NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is double SourceNewValue)
-            {
-                if (SourceNewValue < 0d) throw new InvalidOperationException("Невозможно присвоить значение ниже нуля.");
-                Source.UpdateGuideVisual();
-            }
+            if (NewValue < 0d) throw new InvalidOperationException("Невозможно присвоить значение ниже нуля.");
+            Element.UpdateGuideVisual();
         }
 
         /// <summary>
@@ -714,7 +589,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public double GuidesOffsetMainLine
         {
-            get => (double)GetValue(GuidesOffsetMainLineProperty);
+            get => GetValue(GuidesOffsetMainLineProperty);
             set => SetValue(GuidesOffsetMainLineProperty, value);
         }
         #endregion
@@ -723,20 +598,16 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuidesOffsetPetalLines"/>
         /// </summary>
-        public static readonly DependencyProperty GuidesOffsetPetalLinesProperty =
-            DependencyProperty.Register(nameof(GuidesOffsetPetalLines), typeof(double), typeof(IELButtonBase),
-                new(4d, GuidesOffsetPetalLinesHandler));
+        public static readonly StyledProperty<double> GuidesOffsetPetalLinesProperty =
+            AvaloniaProperty.Register<IELButtonBase, double>(nameof(GuidesOffsetPetalLines), defaultValue: 4d);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuidesOffsetPetalLines"/>
         /// </summary>
-        private static void GuidesOffsetPetalLinesHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuidesOffsetPetalLinesHandler(IELButtonBase Element, double NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is double SourceNewValue)
-            {
-                if (SourceNewValue < 0d) throw new InvalidOperationException("Невозможно присвоить значение ниже нуля.");
-                Source.UpdateGuideVisual();
-            }
+            if (NewValue < 0d) throw new InvalidOperationException("Невозможно присвоить значение ниже нуля.");
+            Element.UpdateGuideVisual();
         }
 
         /// <summary>
@@ -747,7 +618,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public double GuidesOffsetPetalLines
         {
-            get => (double)GetValue(GuidesOffsetPetalLinesProperty);
+            get => GetValue(GuidesOffsetPetalLinesProperty);
             set => SetValue(GuidesOffsetPetalLinesProperty, value);
         }
         #endregion
@@ -756,20 +627,16 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuidesDistanceBetweenPetalLines"/>
         /// </summary>
-        public static readonly DependencyProperty GuidesDistanceBetweenPetalLinesProperty =
-            DependencyProperty.Register(nameof(GuidesDistanceBetweenPetalLines), typeof(double), typeof(IELButtonBase),
-                new(8d, GuidesDistanceBetweenPetalLinesHandler));
+        public static readonly StyledProperty<double> GuidesDistanceBetweenPetalLinesProperty =
+            AvaloniaProperty.Register<IELButtonBase, double>(nameof(GuidesDistanceBetweenPetalLines), defaultValue: 8d);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuidesDistanceBetweenPetalLines"/>
         /// </summary>
-        private static void GuidesDistanceBetweenPetalLinesHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuidesDistanceBetweenPetalLinesHandler(IELButtonBase Element, double NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is double SourceNewValue)
-            {
-                if (SourceNewValue < 0d) throw new InvalidOperationException("Невозможно присвоить значение ниже нуля.");
-                Source.UpdateGuideVisual();
-            }
+            if (NewValue < 0d) throw new InvalidOperationException("Невозможно присвоить значение ниже нуля.");
+            Element.UpdateGuideVisual();
         }
 
         /// <summary>
@@ -780,7 +647,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public double GuidesDistanceBetweenPetalLines
         {
-            get => (double)GetValue(GuidesDistanceBetweenPetalLinesProperty);
+            get => GetValue(GuidesDistanceBetweenPetalLinesProperty);
             set => SetValue(GuidesDistanceBetweenPetalLinesProperty, value);
         }
         #endregion
@@ -789,25 +656,21 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="GuideVisual"/>
         /// </summary>
-        public static readonly DependencyProperty GuideVisualProperty =
-            DependencyProperty.Register(nameof(GuideVisual), typeof(EnumVisualGuide), typeof(IELButtonBase),
-                new(EnumVisualGuide.Default, GuideVisualHandler));
+        public static readonly StyledProperty<EnumVisualGuide> GuideVisualProperty =
+            AvaloniaProperty.Register<IELButtonBase, EnumVisualGuide>(nameof(GuideVisual), defaultValue: EnumVisualGuide.Default);
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="GuideVisual"/>
         /// </summary>
-        private static void GuideVisualHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void GuideVisualHandler(IELButtonBase Element, EnumVisualGuide NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is EnumVisualGuide SourceNewValue)
-            {
-                Source.Base_HeadGridContentButton.ColumnDefinitions[0].Width = new(0d,
-                    SourceNewValue == EnumVisualGuide.LeftArrow || SourceNewValue == EnumVisualGuide.DuoArrow ?
+            Element.Base_HeadGridContentButton.ColumnDefinitions[0].Width =
+                new(0d, NewValue is EnumVisualGuide.LeftArrow or EnumVisualGuide.DuoArrow ?
                     GridUnitType.Auto : GridUnitType.Pixel);
-                Source.Base_HeadGridContentButton.ColumnDefinitions[2].Width = new(0d,
-                    SourceNewValue == EnumVisualGuide.RightArrow || SourceNewValue == EnumVisualGuide.DuoArrow ?
-                    GridUnitType.Auto : GridUnitType.Pixel);
-                Source.VisualGuideChanged?.Invoke(Source, SourceNewValue);
-            }
+            Element.Base_HeadGridContentButton.ColumnDefinitions[2].Width = new(0d,
+                NewValue is EnumVisualGuide.RightArrow or EnumVisualGuide.DuoArrow ?
+                GridUnitType.Auto : GridUnitType.Pixel);
+            Element.VisualGuideChanged?.Invoke(Element, NewValue);
         }
 
         /// <summary>
@@ -817,7 +680,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public EnumVisualGuide GuideVisual
         {
-            get => (EnumVisualGuide)GetValue(GuideVisualProperty);
+            get => GetValue(GuideVisualProperty);
             set => SetValue(GuideVisualProperty, value);
         }
 
@@ -832,12 +695,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Расширенный обработчик события изменения свойства <see cref="IELContainerBase.BorderThickness"/>
         /// </summary>
-        private static void BorderThicknessHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void BorderThicknessHandler(IELButtonBase Element, Thickness NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is Thickness SourceNewValue)
-            {
-                Source.Base_BorderKeyVisible.BorderThickness = new(0d, SourceNewValue.Top, SourceNewValue.Right, 0d);
-            }
+            Element.Base_BorderKeyVisible.BorderThickness = new(0d, NewValue.Top, NewValue.Right, 0d);
         }
         #endregion
 
@@ -845,12 +705,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Расширенный обработчик события изменения свойства <see cref="IELContainerBase.CornerRadius"/>
         /// </summary>
-        private static void CornerRadiusHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void CornerRadiusHandler(IELButtonBase Element, CornerRadius NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is CornerRadius SourceNewValue)
-            {
-                Source.Base_BorderKeyVisible.CornerRadius = new(0d, SourceNewValue.TopRight, 0d, SourceNewValue.BottomRight);
-            }
+            Element.Base_BorderKeyVisible.CornerRadius = new(0d, NewValue.TopRight, 0d, NewValue.BottomRight);
         }
         #endregion
 
@@ -858,12 +715,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Расширенный обработчик события изменения свойства <see cref="IELContainerBase.IntervalHover"/>
         /// </summary>
-        private static void IntervalHoverHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void IntervalHoverHandler(IELButtonBase Element, TimeSpan NewValue)
         {
-            if (Element is IELButtonBase Source && e.NewValue is TimeSpan SourceNewValue)
-            {
-                Source.SourceTimerMultiActivateHover.Interval = SourceNewValue.TotalMilliseconds;
-            }
+            Element.SourceTimerMultiActivateHover.Interval = NewValue.TotalMilliseconds;
         }
         #endregion
 
@@ -898,6 +752,18 @@ namespace LibraryIEL.UserElementsControl.Base
         #endregion
 
         /// <summary>
+        /// Обработчик изменения свойств
+        /// </summary>
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs Changed)
+        {
+            base.OnPropertyChanged(Changed);
+            if (Changed.Property == ActivateKeyProperty && Changed.NewValue is Key Value)
+                ActivateKeyHandler(this, Value);
+            else if (Changed.Property == MultiActivateKeyboardIntervalProperty && Changed.NewValue is TimeSpan Value)
+                MultiActivateKeyboardIntervalHandler(this, Value);
+        }
+
+        /// <summary>
         /// Статический конструктор для динамического связывания параметров
         /// </summary>
         static IELButtonBase()
@@ -912,8 +778,6 @@ namespace LibraryIEL.UserElementsControl.Base
         /// </summary>
         protected IELButtonBase() : base()
         {
-            FocusVisualStyle = null;
-            Focusable = true;
             SourceTimerMultiActivate = new()
             {
                 IsEnabled = false,
@@ -956,6 +820,7 @@ namespace LibraryIEL.UserElementsControl.Base
                 Padding = new(2d),
                 FontSize = ActivateKeyFontSize,
                 Focusable = false,
+                Inlines = [],
             };
             Base_TextBlockKeyVisible.Inlines.Add(Base_RunTextKey);
 

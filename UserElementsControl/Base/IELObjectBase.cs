@@ -1,10 +1,10 @@
-﻿using LibraryIEL.CORE.Debug;
+﻿using Avalonia;
+using Avalonia.Input;
+using LibraryIEL.CORE.Debug;
 using LibraryIEL.CORE.Debug.Segments;
 using LibraryIEL.CORE.Themes.Data;
 using LibraryIEL.CORE.Themes.Palettes;
 using System.ComponentModel;
-using System.Windows;
-using System.Windows.Controls;
 
 namespace LibraryIEL.UserElementsControl.Base
 {
@@ -12,7 +12,7 @@ namespace LibraryIEL.UserElementsControl.Base
     /// <b>БАЗОВЫЙ КЛАСС</b><br/>
     /// UI-объект IEL
     /// </summary>
-    public class IELObjectBase : ContentControl, IDisposable
+    public class IELObjectBase : AvaloniaObject, IDisposable, IInputElement
     {
         #region Static Data
         internal const string Category_Text = "Текст";
@@ -29,21 +29,17 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="Palette"/>
         /// </summary>
-        public static readonly DependencyProperty PaletteProperty =
-            DependencyProperty.Register(nameof(Palette), typeof(PaletteData), typeof(IELObjectBase),
-                new(PaletteHandler));
+        public static readonly StyledProperty<PaletteData> PaletteProperty =
+            AvaloniaProperty.Register<IELObjectBase, PaletteData>(nameof(Palette));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="Palette"/>
         /// </summary>
-        private static void PaletteHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void PaletteHandler(IELObjectBase Element, PaletteData NewValue)
         {
-            if (Element is IELObjectBase Source && e.NewValue is PaletteData SourceNewValue)
-            {
-                Source.Background = SourceNewValue.BackGroundData;
-                Source.BorderBrush = SourceNewValue.BorderGroundData;
-                Source.Foreground = SourceNewValue.ForeGroundData;
-            }
+            Element.Background = NewValue.BackGroundData;
+            Element.BorderBrush = NewValue.BorderGroundData;
+            Element.Foreground = NewValue.ForeGroundData;
         }
 
         /// <summary>
@@ -56,7 +52,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Qdata)]
         public PaletteData Palette
         {
-            get => (PaletteData)GetValue(PaletteProperty);
+            get => GetValue(PaletteProperty);
             set => SetValue(PaletteProperty, value);
         }
         #endregion

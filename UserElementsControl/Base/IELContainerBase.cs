@@ -1,12 +1,6 @@
 ﻿using LibraryIEL.CORE.Themes.Palettes;
 using LibraryIEL.Interfaces;
 using System.ComponentModel;
-using System.Reflection;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace LibraryIEL.UserElementsControl.Base
 {
