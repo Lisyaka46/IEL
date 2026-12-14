@@ -876,6 +876,7 @@ namespace LibraryIEL.UserElementsControl.Base
             Base_LeftGuideLine = new()
             {
                 Margin = new(0d),
+                Poin
                 X1 = 0d,
                 X2 = 0d,
                 StrokeThickness = GuidesStrokeThickness,

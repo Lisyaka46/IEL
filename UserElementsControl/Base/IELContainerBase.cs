@@ -35,19 +35,15 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="IntervalHover"/>
         /// </summary>
-        public static readonly DependencyProperty IntervalHoverProperty =
-            DependencyProperty.Register(nameof(IntervalHover), typeof(TimeSpan), typeof(IELContainerBase),
-                new(TimeSpan.FromMilliseconds(1000d), IntervalHoverHandler));
+        public static readonly StyledProperty<TimeSpan> IntervalHoverProperty =
+            AvaloniaProperty.Register<IELContainerBase, TimeSpan>(nameof(IntervalHover), defaultValue: TimeSpan.FromMilliseconds(1000d));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="IntervalHover"/>
         /// </summary>
-        private static void IntervalHoverHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void IntervalHoverHandler(IELContainerBase Element, TimeSpan NewValue)
         {
-            if (Element is IELContainerBase Source && e.NewValue is TimeSpan SourceNewValue)
-            {
-                Source.SourceTimer.Interval = SourceNewValue;
-            }
+            Element.SourceTimer.Interval = NewValue;
         }
 
         /// <summary>
@@ -59,7 +55,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Management)]
         public TimeSpan IntervalHover
         {
-            get => (TimeSpan)GetValue(IntervalHoverProperty);
+            get => GetValue(IntervalHoverProperty);
             set => SetValue(IntervalHoverProperty, value);
         }
 
@@ -104,19 +100,15 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="CornerRadius"/>
         /// </summary>
-        public static readonly DependencyProperty CornerRadiusProperty =
-            DependencyProperty.Register(nameof(CornerRadius), typeof(CornerRadius), typeof(IELContainerBase),
-                new(new CornerRadius(0), CornerRadiusHandler));
+        public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
+            AvaloniaProperty.Register<IELContainerBase, CornerRadius>(nameof(CornerRadius), new(0));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="CornerRadius"/>
         /// </summary>
-        private static void CornerRadiusHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void CornerRadiusHandler(IELContainerBase Element, CornerRadius NewValue)
         {
-            if (Element is IELContainerBase Source && e.NewValue is CornerRadius SourceNewValue)
-            {
-                Source.Base_BorderContainer.CornerRadius = SourceNewValue;
-            }
+            Element.Base_BorderContainer.CornerRadius = NewValue;
         }
 
         /// <summary>
@@ -126,7 +118,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Visual)]
         public CornerRadius CornerRadius
         {
-            get => (CornerRadius)GetValue(CornerRadiusProperty);
+            get => GetValue(CornerRadiusProperty);
             set => SetValue(CornerRadiusProperty, value);
         }
         #endregion
@@ -135,12 +127,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Обработчик события изменения свойства <see cref="BorderThickness"/>
         /// </summary>
-        private static void BorderThicknessHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void BorderThicknessHandler(IELContainerBase Element, Thickness NewValue)
         {
-            if (Element is IELContainerBase Source && e.NewValue is Thickness SourceNewValue)
-            {
-                Source.Base_BorderContainer.BorderThickness = SourceNewValue;
-            }
+            Element.Base_BorderContainer.BorderThickness = NewValue;
         }
 
         /// <summary>
@@ -148,10 +137,10 @@ namespace LibraryIEL.UserElementsControl.Base
         /// </summary>
         [Description("Толщина границ главного контейнера элемента")]
         [Category(Category_Visual)]
-        public new Thickness BorderThickness
+        public Thickness BorderThickness
         {
-            get => (Thickness)Base_BorderContainer.GetValue(BorderThicknessProperty);
-            set => Base_BorderContainer.SetValue(BorderThicknessProperty, value);
+            get => Base_BorderContainer.GetValue(Border.BorderThicknessProperty);
+            set => Base_BorderContainer.SetValue(Border.BorderThicknessProperty, value);
         }
         #endregion
 
@@ -216,7 +205,7 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Main)]
         public bool IsEnabled
         {
-            get => (bool)GetValue(IsEnabledProperty);
+            get => GetValue(IsEnabledProperty);
             set => SetValue(IsEnabledProperty, value);
         }
         #endregion
@@ -228,9 +217,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// </summary>
         static IELContainerBase()
         {
-            BorderThicknessProperty.OverrideMetadata(typeof(IELContainerBase), new FrameworkPropertyMetadata(new Thickness(2), BorderThicknessHandler));
+            Border.BorderThicknessProperty.OverrideMetadata(typeof(IELContainerBase), new StyledPropertyMetadata<Thickness>(new(2), BorderThicknessHandler));
             PaddingProperty.OverrideMetadata(typeof(IELContainerBase), new FrameworkPropertyMetadata(new Thickness(0), PaddingHandler));
-            IsEnabledProperty.OverrideMetadata(typeof(IELContainerBase), new FrameworkPropertyMetadata(true, IsEnabledHandler));
+            IsEnabledProperty.OverrideMetadata(new StyledPropertyMetadata<bool>(true, coerce: IsEnabledHandler));
         }
 
         /// <summary>
