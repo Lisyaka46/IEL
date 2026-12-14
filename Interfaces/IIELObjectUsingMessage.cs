@@ -1,8 +1,5 @@
-﻿using LibraryIEL.CORE.Themes.Palettes;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
+﻿using Avalonia;
+using LibraryIEL.CORE.Themes.Palettes;
 
 namespace LibraryIEL.Interfaces
 {
@@ -25,6 +22,6 @@ namespace LibraryIEL.Interfaces
         /// Узнать позицию и размер объекта
         /// </summary>
         /// <param name="RelativeTo">Относительно какого элемента расчитывается позиция</param>
-        internal Rect GetRectFrom(UIElement RelativeTo);
+        internal Rect GetRectFrom(Visual RelativeTo);
     }
 }

@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+﻿using Avalonia;
+using Avalonia.Controls;
 using LibraryIEL.CORE.Themes.Palettes;
 using LibraryIEL.Interfaces;
 using System.ComponentModel;
@@ -291,7 +292,7 @@ namespace LibraryIEL.UserElementsControl.Base
         /// Узнать позицию и размер объекта
         /// </summary>
         /// <param name="RelativeTo">Относительно какого элемента расчитывается позиция</param>
-        public Rect GetRectFrom(UIElement RelativeTo) =>
-            new(TranslatePoint(TransformToVisual(this).Transform(default), RelativeTo), new Size(ActualWidth, ActualHeight));
+        public Rect GetRectFrom(Visual RelativeTo) =>
+            new(this.TranslatePoint(new Point(0, 0), RelativeTo) ?? new Point(0, 0), new Size(Width, Height));
     }
 }

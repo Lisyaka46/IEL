@@ -1,4 +1,5 @@
 ﻿using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Input;
 using LibraryIEL.CORE.Debug;
 using LibraryIEL.CORE.Debug.Segments;
@@ -12,7 +13,7 @@ namespace LibraryIEL.UserElementsControl.Base
     /// <b>БАЗОВЫЙ КЛАСС</b><br/>
     /// UI-объект IEL
     /// </summary>
-    public class IELObjectBase : AvaloniaObject, IDisposable, IInputElement
+    public class IELObjectBase : Control, IDisposable, IInputElement
     {
         #region Static Data
         internal const string Category_Text = "Текст";
@@ -115,35 +116,33 @@ namespace LibraryIEL.UserElementsControl.Base
         }
         #endregion
 
-        #region IsEnabled
+        #region IsAnimatedSettingQ
         /// <summary>
-        /// Данные свойства <see cref="IsEnabled"/>
+        /// Данные свойства <see cref="IsAnimatedSettingQ"/>
         /// </summary>
-        public static readonly StyledProperty<bool> IsEnabledProperty =
-            AvaloniaProperty.Register<IELObjectBase, bool>(nameof(AsyncTimeOut), defaultValue: true);
+        public static readonly StyledProperty<bool> IsAnimatedSettingQProperty =
+            AvaloniaProperty.Register<IELObjectBase, bool>(nameof(IsAnimatedSettingQ), defaultValue: true);
 
         /// <summary>
-        /// Обработчик события изменения свойства <see cref="IsEnabled"/>
-        /// </summary>
-        private static void IsEnabledHandler(IELObjectBase Element, bool NewValue)
-        {
-            Element.SourceBackground.SetActiveSpecrum()
-        }
-
-        /// <summary>
-        /// Выделенное время в миллисекундах выполнения событийных операций
+        /// Состояние анимирования настройки Q-логики
         /// </summary>
         /// <remarks>
-        /// <i>По умолчанию: 3000ms (3s)</i>
+        /// Данное свойство зависит от <see cref="IsEnabledSettingQ"/>, так как оно включает использование цветов
         /// </remarks>
-        [Description(
-            "Время в миллисекундах, которое выделяется на исполнение всех событийных операций\n" +
-            "По умолчанию: 3000ms (3s)")]
-        [Category(Category_Management)]
-        public bool IsEnabled
+        [Description("Состояние анимирования Q-логики.\n" +
+            "Отвечает за плавтоне изменение цвета при наведении, нажатия и других визуальных цветовых анимаций.\n" +
+            $"Этот параметр зависит от {nameof(IsEnabledSettingQ)}, который отвечает за активность данной настройки.")]
+        [Category(Category_Qdata)]
+        public bool IsAnimatedSettingQ
         {
-            get => GetValue(IsEnabledProperty);
-            set => SetValue(IsEnabledProperty, value);
+            get => IsEnabledSettingQ && GetValue(IsAnimatedSettingQProperty);
+            set
+            {
+                SourceBackground.SetActiveSpecrum(SpectrumColor.Default, true);
+                SourceBorderBrush.SetActiveSpecrum(SpectrumColor.Default, true);
+                SourceForeground.SetActiveSpecrum(SpectrumColor.Default, true);
+                SetValue(IsAnimatedSettingQProperty, value);
+            }
         }
         #endregion
 
@@ -173,36 +172,6 @@ namespace LibraryIEL.UserElementsControl.Base
         {
             get => GetValue(IsEnabledSettingQProperty);
             set => SetValue(IsEnabledSettingQProperty, value);
-        }
-        #endregion
-
-        #region IsAnimatedSettingQ
-        /// <summary>
-        /// Данные свойства <see cref="IsAnimatedSettingQ"/>
-        /// </summary>
-        public static readonly StyledProperty<bool> IsAnimatedSettingQProperty =
-            AvaloniaProperty.Register<IELObjectBase, bool>(nameof(IsAnimatedSettingQ), defaultValue: true);
-
-        /// <summary>
-        /// Состояние анимирования настройки Q-логики
-        /// </summary>
-        /// <remarks>
-        /// Данное свойство зависит от <see cref="IsEnabledSettingQ"/>, так как оно включает использование цветов
-        /// </remarks>
-        [Description("Состояние анимирования Q-логики.\n" +
-            "Отвечает за плавтоне изменение цвета при наведении, нажатия и других визуальных цветовых анимаций.\n" +
-            $"Этот параметр зависит от {nameof(IsEnabledSettingQ)}, который отвечает за активность данной настройки.")]
-        [Category(Category_Qdata)]
-        public bool IsAnimatedSettingQ
-        {
-            get => IsEnabledSettingQ && GetValue(IsAnimatedSettingQProperty);
-            set
-            {
-                SourceBackground.SetActiveSpecrum(SpectrumColor.Default, true);
-                SourceBorderBrush.SetActiveSpecrum(SpectrumColor.Default, true);
-                SourceForeground.SetActiveSpecrum(SpectrumColor.Default, true);
-                SetValue(IsAnimatedSettingQProperty, value);
-            }
         }
         #endregion
 

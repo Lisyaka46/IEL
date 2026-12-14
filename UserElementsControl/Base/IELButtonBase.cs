@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
+using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -141,7 +142,7 @@ namespace LibraryIEL.UserElementsControl.Base
             "Активация кнопки зависит от состояний параметров:\n" +
             $"- С помощью клавиатуры {nameof(IsEnabledActivateKeyboard)}\n" +
             $"- С помощью мыши {nameof(IsEnabledActivateMouse)}")]
-        public event MouseButtonEventHandler? BasicActivate;
+        public event PointerEventArgs? BasicActivate;
 
         /// <summary>
         /// Объект события дополнительной активации (правая кнопка мыши)
@@ -150,7 +151,7 @@ namespace LibraryIEL.UserElementsControl.Base
             "Активация кнопки зависит от состояний параметров:\n" +
             $"- С помощью клавиатуры {nameof(IsEnabledActivateKeyboard)}\n" +
             $"- С помощью мыши {nameof(IsEnabledActivateMouse)}")]
-        public event MouseButtonEventHandler? AdditionalActivate;
+        public event PointerEventArgs? AdditionalActivate;
         #endregion
 
         #region Properties
