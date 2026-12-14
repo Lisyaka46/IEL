@@ -1,4 +1,7 @@
-﻿using Avalonia.Media;
+﻿using Avalonia.Animation;
+using Avalonia.Animation.Easings;
+using Avalonia.Media;
+using Avalonia.Styling;
 using LibraryIEL.CORE.Themes.Data;
 
 namespace LibraryIEL.CORE.Themes.Palettes
@@ -8,6 +11,15 @@ namespace LibraryIEL.CORE.Themes.Palettes
     /// </summary>
     public sealed class PaletteSpectrum
     {
+        /// <summary>
+        /// Объект анимации текущего свойства цвета объектов
+        /// </summary>
+        private readonly Avalonia.Animation.Animation SourceAnimation = new()
+        {
+            Easing = new ExponentialEaseOut(),
+            Duration = TimeSpan.FromMilliseconds(200d),
+        };
+
         /// <summary>
         /// Данные для использования спектра
         /// </summary>
@@ -28,9 +40,9 @@ namespace LibraryIEL.CORE.Themes.Palettes
         /// </summary>
         public Color32 GetActiveSpectrumColor()
         {
-            if (ActiveSpectrum == SpectrumColor.Custom) return Custom;
+            if (ActiveSpectrum is SpectrumColor.Custom) return Custom;
             byte Offset = (byte)(Color32.CountBytes * (byte)(ActiveSpectrum - 1));
-            return new Color32(Data[Offset..(Offset + Color32.CountBytes)]);
+            return new(Data[Offset..(Offset + Color32.CountBytes)]);
         }
 
         /// <summary>
@@ -54,9 +66,9 @@ namespace LibraryIEL.CORE.Themes.Palettes
             {
                 if (_UsedState == value) return;
                 _UsedState = value;
-                if (ActiveSpectrum == SpectrumColor.Default || ActiveSpectrum == SpectrumColor.Used)
+                if (ActiveSpectrum is SpectrumColor.Default or SpectrumColor.Used)
                 {
-                    ActiveSpectrum = value ? (ActiveSpectrum == SpectrumColor.Default ? SpectrumColor.Used : SpectrumColor.Default) :
+                    ActiveSpectrum = value ? (ActiveSpectrum is SpectrumColor.Default ? SpectrumColor.Used : SpectrumColor.Default) :
                         SpectrumColor.Default;
                     AnimateConectedBrush(true);
                 }
@@ -71,7 +83,13 @@ namespace LibraryIEL.CORE.Themes.Palettes
         {
             if (AnimatedEvent)
             {
-                Palette.SourceAnimation.To = GetActiveSpectrumColor();
+                KeyFrame frame = new() { Cue = new Cue(1d) };
+                Setter setter = new(SolidColorBrush.ColorProperty, GetActiveSpectrumColor());
+                setter.
+                frame.Setters.Add(setter);
+                SourceAnimation.Children.Clear();
+                SourceAnimation.Children.Add(new KeyFrame() { Cue = new Cue(1d) }).To = GetActiveSpectrumColor();
+                SourceAnimation.RunAsync(SourceBrush);
                 SourceBrush.BeginAnimation(SolidColorBrush.ColorProperty, Palette.SourceAnimation, HandoffBehavior.SnapshotAndReplace);
             }
             else
