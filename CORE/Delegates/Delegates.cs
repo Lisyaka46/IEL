@@ -1,7 +1,7 @@
 ﻿namespace LibraryIEL.CORE.Delegates
 {
     /// <summary>
-    /// Делегат асинхронной операции события
+    /// Делегат синхронной операции события
     /// </summary>
     public delegate void IELEventHandler<TEventArgs>(object? sender, TEventArgs e)
         where TEventArgs : EventArgs;
