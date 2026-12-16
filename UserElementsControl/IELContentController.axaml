@@ -1,9 +1,9 @@
-﻿<UserControl x:Class="LibraryIEL.UserElementsControl.IELContentController"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:LibraryIEL.UserElementsControl" ClipToBounds="False">
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Base="clr-namespace:LibraryIEL.UserElementsControl.Base"
+	x:Class="LibraryIEL.UserElementsControl.IELContentController"
+    ClipToBounds="False">
     <Grid>
         <ContentControl x:FieldModifier="private" x:Name="ContainerLeft"/>
         <ContentControl x:FieldModifier="private" x:Name="ContainerRight"/>

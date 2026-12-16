@@ -1,8 +1,7 @@
 ﻿<Base:IELContainerBase
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    x:Class="LibraryIEL.UserElementsControl.IELBlockInfoImage"
     xmlns:Base="clr-namespace:LibraryIEL.UserElementsControl.Base"
-    xmlns:local="clr-namespace:LibraryIEL.UserElementsControl">
+    x:Class="LibraryIEL.UserElementsControl.IELBlockInfoImage">
     <Image x:Name="ImageBlock" Margin="2,2,2,2"/>
 </Base:IELContainerBase>

@@ -1,9 +1,9 @@
-﻿    <!--x:Class="LibraryIEL.UserElementsControl.IELContextMenu"-->
-<Base:IELContainerBase
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<Base:IELContainerBase
+    xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Base="clr-namespace:LibraryIEL.UserElementsControl.Base"
-    xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl"
+	xmlns:IEL="clr-namespace:LibraryIEL.UserElementsControl"
+	x:Class="LibraryIEL.UserElementsControl.IELContextMenu"
     Focusable="True" IsAnimatedSettingQ="False">
     <Grid x:Name="GridActionPanel" Focusable="True">
         <IEL:IELContentController x:Name="MainPageController"/>
