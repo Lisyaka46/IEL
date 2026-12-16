@@ -1,8 +1,10 @@
-﻿using LibraryIEL.CORE.Animation.Interpolator;
-using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
-using Point = System.Windows.Point;
+﻿using Avalonia;
+using Avalonia.Animation;
+using Avalonia.Animation.Easings;
+using Avalonia.Media;
+using Avalonia.Styling;
+using LibraryIEL.CORE.Animation.Interpolator;
+using AvaloniaAnimation = Avalonia.Animation.Animation;
 
 namespace LibraryIEL.CORE.Animation
 {
@@ -12,14 +14,14 @@ namespace LibraryIEL.CORE.Animation
     public static class ManagerAnimation
     {
         /// <summary>
-        /// Словарь функций преобразования значения, относительно прогресса анимации
+        /// Словарь запущенных анимирований
         /// </summary>
-        private static readonly Dictionary<Type, InterpolatorBase> InterpolatesValue = [];
+        private static readonly Dictionary<AvaloniaProperty, AnimationAccess> ExecutesAnimation = [];
 
         /// <summary>
         /// Объект вычисления прогресса анимирования
         /// </summary>
-        public static IEasingFunction? EasingFunction { get; set; } = null;
+        public static Easing EasingFunction { get; set; } = new LinearEasing();
 
         /// <summary>
         /// Состояние использования анимирования через менеджер анимаций.<br/>
@@ -28,20 +30,15 @@ namespace LibraryIEL.CORE.Animation
         public static bool IsEnabled { get; set; } = false;
 
         /// <summary>
-        /// Последний использованный преобразователь значений для анимаций
-        /// </summary>
-        private static InterpolatorBase? EndInterpolator = null;
-
-        /// <summary>
         /// Статический коструктор менеджера анимаций
         /// </summary>
         static ManagerAnimation()
         {
-            InterpolatesValue.Add(typeof(double), new DoubleInterpolator());
-            InterpolatesValue.Add(typeof(Color), new ColorInterpolator());
-            InterpolatesValue.Add(typeof(Thickness), new ThicknessInterpolator());
-            InterpolatesValue.Add(typeof(CornerRadius), new CornerRadiusInterpolator());
-            InterpolatesValue.Add(typeof(Rect), new RectInterpolator());
+            AvaloniaAnimation.RegisterCustomAnimator<double, DoubleInterpolator>();
+            AvaloniaAnimation.RegisterCustomAnimator<Color, ColorInterpolator>();
+            AvaloniaAnimation.RegisterCustomAnimator<Thickness, ThicknessInterpolator>();
+            AvaloniaAnimation.RegisterCustomAnimator<CornerRadius, CornerRadiusInterpolator>();
+            AvaloniaAnimation.RegisterCustomAnimator<Rect, RectInterpolator>();
         }
 
         /// <summary>
@@ -52,27 +49,48 @@ namespace LibraryIEL.CORE.Animation
         /// <param name="ValueFrom">Начальное значение</param>
         /// <param name="ValueTo">Конечное значение</param>
         /// <param name="Duration">Длительность анимации</param>
-        public static void AnimateTakingZeroFromTo<T1, T2>(in T1 Element,
-            DependencyProperty PropertySet, T2? ValueFrom, T2 ValueTo, TimeSpan Duration)
-            where T1 : IAnimatable where T2 : struct
+        public static async void AnimateTakingZeroFromTo<T1, T2>(T1 Element,
+            StyledProperty<T2> PropertySet, T2? ValueFrom, T2 ValueTo, TimeSpan Duration)
+            where T1 : Animatable where T2 : struct
         {
             if (!IsEnabled)
             {
-                if (Element is Animatable AnimatableSetter) AnimatableSetter.SetValue(PropertySet, ValueTo);
-                else if (Element is DependencyObject DependencyObjectSetter) DependencyObjectSetter.SetValue(PropertySet, ValueTo);
+                Element.SetValue(PropertySet, ValueTo);
                 return;
             }
-            else if (!InterpolatesValue.ContainsKey(typeof(T2)))
-                throw new InvalidOperationException(
-                    $"Невозможно произвести анимирование свойства \"{typeof(T2).Name}\", " +
-                    "так как нет преобразователя значения для этого типа");
-            else if (EndInterpolator == null || EndInterpolator.InterpolatorType != typeof(T2))
-                EndInterpolator = InterpolatesValue[typeof(T2)];
-            EndInterpolator.From = ValueFrom ?? null;
-            EndInterpolator.To = ValueTo;
-            EndInterpolator.EasingFunction = EasingFunction;
-            EndInterpolator.Duration = Duration;
-            Element.BeginAnimation(PropertySet, EndInterpolator, HandoffBehavior.Compose);
+            else if (Element.IsAnimating(PropertySet))
+            {
+                if (ExecutesAnimation.TryGetValue(PropertySet, out AnimationAccess? Access))
+                {
+                    await Access.Stop();
+                    Access.Dispose();
+                    ExecutesAnimation.Remove(PropertySet);
+                }
+                else throw new InvalidOperationException(
+                        "Невозможно принудительно завершить анимирование данного свойства для объекта,\n" +
+                        "так как она была запущена не через менеджер");
+            }
+            AvaloniaAnimation SourceAnimation = new()
+            {
+                Duration = Duration,
+                Easing = EasingFunction,
+            };
+            if (ValueFrom is not null)
+            {
+                SourceAnimation.Children.Add(new()
+                {
+                    Cue = new Cue(0.0),
+                    Setters = { new Setter(PropertySet, ValueFrom) }
+                });
+            }
+            SourceAnimation.Children.Add(new()
+            {
+                Cue = new Cue(1.0),
+                Setters = { new Setter(PropertySet, ValueTo) }
+            });
+            CancellationTokenSource SourceToken = new();
+            Task AnimationProcess = SourceAnimation.RunAsync(Element, SourceToken.Token);
+            ExecutesAnimation.Add(PropertySet, new(AnimationProcess, SourceToken));
         }
 
         /// <summary>
@@ -82,8 +100,8 @@ namespace LibraryIEL.CORE.Animation
         /// <param name="PropertySet">Анимироваемое свойство</param>
         /// <param name="ValueTo">Конечное значение</param>
         /// <param name="Duration">Длительность анимации</param>
-        public static void AnimateTakingZeroTo<T1, T2>(in T1 Element,
-            DependencyProperty PropertySet, T2 ValueTo, TimeSpan Duration) where T1 : IAnimatable where T2 : struct =>
-                AnimateTakingZeroFromTo(in Element, PropertySet, new Nullable<T2>(), ValueTo, Duration);
+        public static async void AnimateTakingZeroTo<T1, T2>(T1 Element,
+            StyledProperty<T2> PropertySet, T2 ValueTo, TimeSpan Duration) where T1 : Animatable where T2 : struct =>
+                AnimateTakingZeroFromTo(Element, PropertySet, new Nullable<T2>(), ValueTo, Duration);
     }
 }
