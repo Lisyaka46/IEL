@@ -1,5 +1,4 @@
 ﻿using LibraryIEL.UserElementsControl.Base;
-using System.Windows.Media;
 
 namespace LibraryIEL.UserElementsControl
 {

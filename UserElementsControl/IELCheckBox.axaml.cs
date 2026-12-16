@@ -1,9 +1,6 @@
 ﻿using LibraryIEL.CORE.Animation;
-using LibraryIEL.UserElementsControl.Base;
 using LibraryIEL.CORE.Themes.Palettes;
-using System.Windows;
-using System.Windows.Media;
-using System.ComponentModel;
+using LibraryIEL.UserElementsControl.Base;
 
 namespace LibraryIEL.UserElementsControl
 {

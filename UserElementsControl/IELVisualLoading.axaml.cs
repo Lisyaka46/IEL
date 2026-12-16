@@ -1,10 +1,5 @@
 ﻿using LibraryIEL.CORE.Animation;
 using LibraryIEL.UserElementsControl.Base;
-using System.ComponentModel;
-using System.Windows;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
-using System.Windows.Shapes;
 
 namespace LibraryIEL.UserElementsControl
 {

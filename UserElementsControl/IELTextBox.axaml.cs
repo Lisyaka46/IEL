@@ -3,17 +3,8 @@ using LibraryIEL.CORE.Debug;
 #endif
 using LibraryIEL.CORE.Animation;
 using LibraryIEL.CORE.Classes;
-using LibraryIEL.UserElementsControl.Base;
-using System.ComponentModel;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media.Animation;
-using System.Windows.Shapes;
-using System.Windows.Media;
 using LibraryIEL.CORE.Delegates;
-using LibraryIEL.CORE.Debug.Segments;
+using LibraryIEL.UserElementsControl.Base;
 
 namespace LibraryIEL.UserElementsControl
 {

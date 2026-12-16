@@ -1,9 +1,4 @@
 ﻿using LibraryIEL.CORE.Animation;
-using System.Diagnostics.CodeAnalysis;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media.Animation;
-using System.Windows.Navigation;
 
 namespace LibraryIEL.UserElementsControl
 {

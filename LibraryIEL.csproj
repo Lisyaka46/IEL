@@ -11,9 +11,9 @@
 	  
 	<PackageId>IEL</PackageId>
 	<Title>InterfaceELement</Title>
-	<Version>1.1.4</Version>
+	<Version>2.0.3</Version>
 	<Authors>Lisyaka46</Authors>
-	<Description>InterfaceELement - Библиотека переопределённых объектов интерфейса WPF</Description>
+	<Description>InterfaceELement - Кросс-платформенная библиотека объектов интерфейса</Description>
 	<PackageIcon>IEL.png</PackageIcon>
 	<Copyright>Copyright (c) 2026 Lisyaka46</Copyright>
 	<PackageReadmeFile>README.md</PackageReadmeFile>
@@ -53,6 +53,7 @@
 
   <ItemGroup>
     <Using Include="using Avalonia;" />
+	<AvaloniaXaml Include="**/*.axaml" />
   </ItemGroup>
 
 </Project>
