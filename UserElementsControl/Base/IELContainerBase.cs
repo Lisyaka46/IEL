@@ -1,5 +1,8 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Threading;
 using LibraryIEL.CORE.Themes.Palettes;
 using LibraryIEL.Interfaces;
 using System.ComponentModel;
@@ -12,6 +15,18 @@ namespace LibraryIEL.UserElementsControl.Base
     /// </summary>
     public class IELContainerBase : IELObjectBase, IIELObjectUsingMessage
     {
+        #region Const
+        /// <summary>
+        /// Курсор наведения на элемент
+        /// </summary>
+        private static readonly Cursor CursorHand = new(StandardCursorType.Hand);
+
+        /// <summary>
+        /// Курсор отключённого состояния
+        /// </summary>
+        private static readonly Cursor CursorNo = new(StandardCursorType.No);
+        #endregion
+
         #region UIElements
         /// <summary>
         /// Базовый объект в котором реализуется наследуемый элемент
@@ -41,8 +56,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Обработчик события изменения свойства <see cref="IntervalHover"/>
         /// </summary>
-        private static void IntervalHoverHandler(IELContainerBase Element, TimeSpan NewValue)
+        private static void IntervalHoverHandler(IELContainerBase Element, AvaloniaPropertyChangedEventArgs Change)
         {
+            TimeSpan NewValue = Change.GetNewValue<TimeSpan>();
             Element.SourceTimer.Interval = NewValue;
         }
 
@@ -69,19 +85,16 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="Content"/>
         /// </summary>
-        public static readonly new DependencyProperty ContentProperty =
-            DependencyProperty.Register("Content", typeof(UIElement), typeof(IELContainerBase),
-                new(ContentHandler));
+        public static readonly StyledProperty<Control?> ContentProperty =
+            AvaloniaProperty.Register<IELContainerBase, Control?>(nameof(Content));
 
         /// <summary>
         /// Обработчик события изменения свойства <see cref="Content"/>
         /// </summary>
-        private static void ContentHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void ContentHandler(IELContainerBase Element, AvaloniaPropertyChangedEventArgs Change)
         {
-            if (Element is IELContainerBase Source && e.NewValue is UIElement SourceNewValue)
-            {
-                Source.Base_BorderContainer.Child = SourceNewValue;
-            }
+            Control? NewValue = Change.GetNewValue<Control?>();
+            Element.Base_BorderContainer.Child = NewValue;
         }
 
         /// <summary>
@@ -89,9 +102,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// </summary>
         [Description("Контент элемента внутри границ барьера")]
         [Category(Category_Main)]
-        public new UIElement Content
+        public Control? Content
         {
-            get => (UIElement)GetValue(ContentProperty);
+            get => GetValue(ContentProperty);
             set => SetValue(ContentProperty, value);
         }
         #endregion
@@ -106,8 +119,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Обработчик события изменения свойства <see cref="CornerRadius"/>
         /// </summary>
-        private static void CornerRadiusHandler(IELContainerBase Element, CornerRadius NewValue)
+        private static void CornerRadiusHandler(IELContainerBase Element, AvaloniaPropertyChangedEventArgs Change)
         {
+            CornerRadius NewValue = Change.GetNewValue<CornerRadius>();
             Element.Base_BorderContainer.CornerRadius = NewValue;
         }
 
@@ -125,10 +139,17 @@ namespace LibraryIEL.UserElementsControl.Base
 
         #region BorderThickness
         /// <summary>
+        /// Данные свойства <see cref="CornerRadius"/>
+        /// </summary>
+        public static readonly StyledProperty<Thickness> BorderThicknessProperty =
+            AvaloniaProperty.Register<IELContainerBase, Thickness>(nameof(BorderThickness), new(0));
+
+        /// <summary>
         /// Обработчик события изменения свойства <see cref="BorderThickness"/>
         /// </summary>
-        private static void BorderThicknessHandler(IELContainerBase Element, Thickness NewValue)
+        private static void BorderThicknessHandler(IELContainerBase Element, AvaloniaPropertyChangedEventArgs Change)
         {
+            Thickness NewValue = Change.GetNewValue<Thickness>();
             Element.Base_BorderContainer.BorderThickness = NewValue;
         }
 
@@ -146,14 +167,18 @@ namespace LibraryIEL.UserElementsControl.Base
 
         #region Padding
         /// <summary>
+        /// Данные свойства <see cref="Padding"/>
+        /// </summary>
+        public static readonly StyledProperty<Thickness> PaddingProperty =
+            AvaloniaProperty.Register<IELContainerBase, Thickness>(nameof(Padding), new(0));
+
+        /// <summary>
         /// Обработчик события изменения свойства <see cref="Padding"/>
         /// </summary>
-        private static void PaddingHandler(DependencyObject Element, DependencyPropertyChangedEventArgs e)
+        private static void PaddingHandler(IELContainerBase Element, AvaloniaPropertyChangedEventArgs Change)
         {
-            if (Element is IELContainerBase Source && e.NewValue is Thickness SourceNewValue)
-            {
-                Source.Base_BorderContainer.Padding = SourceNewValue;
-            }
+            Thickness NewValue = Change.GetNewValue<Thickness>();
+            Element.Base_BorderContainer.Padding = NewValue;
         }
 
         /// <summary>
@@ -161,9 +186,9 @@ namespace LibraryIEL.UserElementsControl.Base
         /// </summary>
         [Description("Смещение контента внутри границ элемента")]
         [Category(Category_Visual)]
-        public new Thickness Padding
+        public Thickness Padding
         {
-            get => (Thickness)GetValue(PaddingProperty);
+            get => GetValue(PaddingProperty);
             set => SetValue(PaddingProperty, value);
         }
         #endregion
@@ -172,9 +197,8 @@ namespace LibraryIEL.UserElementsControl.Base
         /// <summary>
         /// Данные свойства <see cref="Message"/>
         /// </summary>
-        public static readonly DependencyProperty MessageProperty =
-            DependencyProperty.Register(nameof(Message), typeof(string), typeof(IELContainerBase),
-                new(string.Empty));
+        public static readonly StyledProperty<string> MessageProperty =
+            AvaloniaProperty.Register<IELContainerBase, string>(nameof(Message), defaultValue: string.Empty);
 
         /// <summary>
         /// Сообщение для отображения сводки об объекте через объект <see cref="IELBlockMessage"/>
@@ -183,30 +207,23 @@ namespace LibraryIEL.UserElementsControl.Base
         [Category(Category_Message)]
         public string Message
         {
-            get => (string)GetValue(MessageProperty);
+            get => GetValue(MessageProperty);
             set => SetValue(MessageProperty, value);
         }
         #endregion
 
         #region IsEnabled
         /// <summary>
-        /// Обработчик события изменения свойства <see cref="IsEnabled"/>
+        /// Обработчик события изменения свойства IsEnabled
         /// </summary>
-        private static void IsEnabledHandler(IELContainerBase Element, bool NewValue)
+        private static void IsEnabledHandler(IELContainerBase Element, AvaloniaPropertyChangedEventArgs Change)
         {
+            bool NewValue = Change.GetNewValue<bool>();
             Element.Base_BorderContainer.IsEnabled = NewValue;
-        }
 
-        /// <summary>
-        /// Состояние активности элемента
-        /// </summary>
-        [Description("Состояние активности элемента.\n" +
-            $"Управляется Q-логикой ({nameof(Palette)})")]
-        [Category(Category_Main)]
-        public bool IsEnabled
-        {
-            get => GetValue(IsEnabledProperty);
-            set => SetValue(IsEnabledProperty, value);
+            Element.SourceTimer.Stop();
+            Element.Cursor = NewValue ? CursorHand : CursorNo;
+            Element.SetActiveSpecrum(NewValue ? SpectrumColor.Default : SpectrumColor.NotEnabled);
         }
         #endregion
 
@@ -217,9 +234,12 @@ namespace LibraryIEL.UserElementsControl.Base
         /// </summary>
         static IELContainerBase()
         {
-            Border.BorderThicknessProperty.OverrideMetadata(typeof(IELContainerBase), new StyledPropertyMetadata<Thickness>(new(2), BorderThicknessHandler));
-            PaddingProperty.OverrideMetadata(typeof(IELContainerBase), new FrameworkPropertyMetadata(new Thickness(0), PaddingHandler));
-            IsEnabledProperty.OverrideMetadata(new StyledPropertyMetadata<bool>(true, coerce: IsEnabledHandler));
+            IntervalHoverProperty.Changed.AddClassHandler<IELContainerBase>(IntervalHoverHandler);
+            ContentProperty.Changed.AddClassHandler<IELContainerBase>(ContentHandler);
+            IsEnabledProperty.Changed.AddClassHandler<IELContainerBase>(IsEnabledHandler);
+            PaddingProperty.Changed.AddClassHandler<IELContainerBase>(PaddingHandler);
+            BorderThicknessProperty.Changed.AddClassHandler<IELContainerBase>(BorderThicknessHandler);
+            CornerRadiusProperty.Changed.AddClassHandler<IELContainerBase>(CornerRadiusHandler);
         }
 
         /// <summary>
@@ -247,7 +267,7 @@ namespace LibraryIEL.UserElementsControl.Base
                 SourceTimer.Stop();
             };
 
-            MouseEnter += (sender, e) =>
+            PointerEntered += (sender, e) =>
             {
                 if (IsEnabled)
                 {
@@ -257,7 +277,7 @@ namespace LibraryIEL.UserElementsControl.Base
                 }
             };
 
-            MouseLeave += (sender, e) =>
+            PointerExited += (sender, e) =>
             {
                 if (IsEnabled)
                 {
@@ -265,14 +285,6 @@ namespace LibraryIEL.UserElementsControl.Base
                     IsEnter = false;
                     SourceTimer.Stop();
                 }
-            };
-
-            IsEnabledChanged += (sender, e) =>
-            {
-                bool Value = (bool)e.NewValue;
-                SourceTimer.Stop();
-                Cursor = Value ? Cursors.Hand : Cursors.No;
-                SetActiveSpecrum(Value ? SpectrumColor.Default : SpectrumColor.NotEnabled);
             };
             SetValue(ContentControl.ContentProperty, Base_BorderContainer);
         }
